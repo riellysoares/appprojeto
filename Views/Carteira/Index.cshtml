@@ -1,0 +1,41 @@
+﻿<div class="container">
+    <h2>Gerenciar Carteira</h2>
+    <div class="form-grid">
+        <input type="text" id="c_codigo" placeholder="Código">
+        <input type="text" id="c_nome" placeholder="Nome da Carteira">
+        <select id="c_ativa">
+            <option value="Sim">Ativa: Sim</option>
+            <option value="Não">Ativa: Não</option>
+        </select>
+        <button onclick="addCarteira()">CADASTRAR CARTEIRA</button>
+    </div>
+
+    <table id="tabCarteira">
+        <thead>
+            <tr>
+                <th>Código</th>
+                <th>Nome</th>
+                <th>Ativa</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+</div>
+
+<script>
+    function addCarteira() {
+        const cod = document.getElementById('c_codigo').value;
+        const nome = document.getElementById('c_nome').value;
+        const ativa = document.getElementById('c_ativa').value;
+
+        if(!cod || !nome) return;
+
+        const row = document.querySelector('#tabCarteira tbody').insertRow();
+        row.insertCell(0).innerHTML = `<strong>${cod}</strong>`;
+        row.insertCell(1).innerHTML = nome;
+        row.insertCell(2).innerHTML = `<span class="badge-estado">${ativa}</span>`;
+
+        document.getElementById('c_codigo').value = "";
+        document.getElementById('c_nome').value = "";
+    }
+</script>

@@ -1,0 +1,43 @@
+﻿<div class="container">
+    <h2>Cadastro de Funcionário</h2>
+    <div class="form-grid">
+        <input type="text" id="f_codigo" placeholder="Código">
+        <input type="text" id="f_nome" placeholder="Nome Completo">
+        <select id="f_sexo">
+            <option value="">Sexo</option>
+            <option value="M">Masculino</option>
+            <option value="F">Feminino</option>
+        </select>
+        <input type="text" id="f_cidade" placeholder="Cidade">
+        <input type="text" id="f_estado" placeholder="Estado (UF)">
+        <input type="text" id="f_funcao" placeholder="Função/Cargo">
+        <button onclick="addFuncionario()">CADASTRAR FUNCIONÁRIO</button>
+    </div>
+
+    <table id="tabFuncionario">
+        <thead>
+            <tr>
+                <th>Código</th>
+                <th>Nome</th>
+                <th>Sexo</th>
+                <th>Cidade</th>
+                <th>Estado</th>
+                <th>Função</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+</div>
+
+<script>
+    function addFuncionario() {
+        const campos = ['f_codigo', 'f_nome', 'f_sexo', 'f_cidade', 'f_estado', 'f_funcao'];
+        const valores = campos.map(id => document.getElementById(id).value);
+
+        if(valores.includes("")) { alert("Preencha tudo!"); return; }
+
+        const row = document.querySelector('#tabFuncionario tbody').insertRow();
+        valores.forEach((val, i) => row.insertCell(i).innerHTML = val);
+        campos.forEach(id => document.getElementById(id).value = "");
+    }
+</script>

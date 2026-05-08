@@ -1,0 +1,227 @@
+﻿<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Agências - Azul Moderno</title>
+    <style>
+       
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #eef2f7; 
+            padding: 40px 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 50, 100, 0.1); 
+        }
+
+        h2 {
+            color: #004085;
+            margin-bottom: 25px;
+            text-align: center;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+       
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+            background: #f8fbff;
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid #d1e3ff;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-size: 12px;
+            font-weight: bold;
+            color: #0056b3;
+            margin-bottom: 5px;
+            margin-left: 2px;
+        }
+
+        input {
+            padding: 12px;
+            border: 2px solid #cfe2f3;
+            border-radius: 8px;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        input:focus {
+            border-color: #007bff;
+            box-shadow: 0 0 8px rgba(0, 123, 255, 0.2);
+        }
+
+        button {
+            grid-column: 1 / -1; 
+            background-color: #007bff; 
+            color: white;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.2s;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+            transform: translateY(-2px);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+       
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        thead {
+            background-color: #004085;
+            color: #ffffff;
+        }
+
+        th {
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        td {
+            padding: 14px 15px;
+            border-bottom: 1px solid #e1e9f4;
+            color: #444;
+            font-size: 14px;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: #fcfdff;
+        }
+
+        tbody tr:hover {
+            background-color: #f0f7ff; 
+            transition: 0.2s;
+        }
+
+       
+        .badge-estado {
+            background: #d1e3ff;
+            color: #0056b3;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Cadastro de Agência</h2>
+
+        <div class="form-grid">
+            <div class="input-group">
+                <label>CÓDIGO</label>
+                <input type="text" id="codigo" placeholder="Ex: 001">
+            </div>
+            <div class="input-group">
+                <label>DESCRIÇÃO</label>
+                <input type="text" id="descricao" placeholder="Nome da agência">
+            </div>
+            <div class="input-group">
+                <label>CIDADE</label>
+                <input type="text" id="cidade" placeholder="Ex: São Paulo">
+            </div>
+            <div class="input-group">
+                <label>ESTADO</label>
+                <input type="text" id="estado" placeholder="Ex: SP" maxlength="2">
+            </div>
+            <button onclick="adicionarAgencia()">CADASTRAR AGÊNCIA</button>
+        </div>
+
+        <div class="table-container">
+            <table id="tabelaAgencia">
+                <thead>
+                    <tr>
+                        <th>Código</th>
+                        <th>Descrição</th>
+                        <th>Cidade</th>
+                        <th>Estado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        function adicionarAgencia() {
+            const campos = ['codigo', 'descricao', 'cidade', 'estado'];
+            const valores = {};
+
+          
+            for (let id of campos) {
+                const el = document.getElementById(id);
+                if (!el.value) {
+                    alert(`Preencha o campo ${id}!`);
+                    return;
+                }
+                valores[id] = el.value;
+            }
+
+            const tbody = document.querySelector('#tabelaAgencia tbody');
+            const novaLinha = document.createElement('tr');
+
+            novaLinha.innerHTML = `
+                <td><strong>${valores.codigo}</strong></td>
+                <td>${valores.descricao}</td>
+                <td>${valores.cidade}</td>
+                <td><span class="badge-estado">${valores.estado.toUpperCase()}</span></td>
+            `;
+
+            tbody.appendChild(novaLinha);
+
+            
+            campos.forEach(id => document.getElementById(id).value = '');
+        }
+    </script>
+
+</body>
+</html>
